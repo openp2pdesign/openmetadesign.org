@@ -6,4 +6,4 @@ OpenMetaPlatform gives a research prototype what it should not have to rebuild: 
 
 The protocol has six steps: a one-page brief, a prototype, the port, the checks, an optional listing, and running it on your own server. The product stays in your repository and runs on your server; the platform's maintainer hosts nothing. The licence rules for students are in the protocol.
 
-Start with the quickstart below, then follow the protocol.
+Before the protocol, the [research workflow](/framework/#the-research-workflow) of the framework starts with co-designing the ontology of your products and of the design process with the community; the brief comes from it. Start with the quickstart below, then follow the protocol.
