@@ -1,0 +1,158 @@
+{
+  "url": "https://openmetadesign.org",
+  "siteName": "openmetadesign.org",
+  "githubOrg": "https://github.com/openp2pdesign",
+  "bibliography": [
+    "references/publications.bib",
+    "references/thesis.bib"
+  ],
+  "style": "apa",
+  "grid": {
+    "pattern": "dots",
+    "size": 26,
+    "opacity": 0.4
+  },
+  "products": [
+    {
+      "slug": "platform",
+      "kind": "platform",
+      "repo": "../OpenMetaPlatform",
+      "github": "openp2pdesign/OpenMetaPlatform",
+      "branch": "master",
+      "status": "live",
+      "docs": [
+        {
+          "title": "Run it with a product",
+          "path": "README.md",
+          "section": true,
+          "skipSections": [],
+          "skipImages": []
+        },
+        {
+          "title": "The product contract",
+          "path": "docs/platform/PRODUCT-CONTRACT.md",
+          "url": "/platform/contract/"
+        },
+        {
+          "title": "Product style and dependencies",
+          "path": "docs/platform/PRODUCT-STYLE.md",
+          "url": "/platform/style/"
+        },
+        {
+          "title": "For researchers",
+          "path": "docs/students/README.md",
+          "url": "/students/",
+          "group": "students"
+        },
+        {
+          "title": "The protocol",
+          "path": "docs/students/PROTOCOL.md",
+          "url": "/students/protocol/",
+          "group": "students"
+        },
+        {
+          "title": "Product brief",
+          "path": "docs/students/BRIEF-TEMPLATE.md",
+          "url": "/students/brief/",
+          "group": "students"
+        },
+        {
+          "title": "Porting guide",
+          "path": "docs/students/PORTING-GUIDE.md",
+          "url": "/students/porting/",
+          "group": "students"
+        },
+        {
+          "title": "Checklist",
+          "path": "docs/students/CHECKLIST.md",
+          "url": "/students/checklist/",
+          "group": "students"
+        },
+        {
+          "title": "Run it on your server",
+          "path": "docs/students/RUN-ON-YOUR-SERVER.md",
+          "url": "/students/server/",
+          "group": "students"
+        }
+      ]
+    },
+    {
+      "slug": "openmetadesign",
+      "repo": "../OpenMetaDesign",
+      "github": "openp2pdesign/OpenMetaDesign",
+      "branch": "master",
+      "status": "live",
+      "logoInTitle": true,
+      "grid": {
+        "pattern": "graph",
+        "size": 32,
+        "opacity": 0.28,
+        "heroFade": "tr",
+        "footerFade": "left"
+      },
+      "figures": [
+        {
+          "file": "process_label.svg",
+          "caption": "Process"
+        },
+        {
+          "file": "as_full_label.svg",
+          "caption": "Activity system"
+        },
+        {
+          "file": "flow_label.svg",
+          "caption": "Flow"
+        },
+        {
+          "file": "contradiction_label.svg",
+          "caption": "Contradiction"
+        }
+      ],
+      "docs": [
+        {
+          "title": "README",
+          "path": "README.md",
+          "section": true,
+          "skipSections": [
+            "Research",
+            "Citation"
+          ],
+          "skipImages": [
+            "public/logo/OMD_logo_large.png"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "openmetatemplate",
+      "repo": "../OpenMetaTemplate",
+      "github": "openp2pdesign/OpenMetaTemplate",
+      "branch": "main",
+      "status": "live",
+      "grid": {
+        "pattern": "graph-fine",
+        "major": 50,
+        "minor": 10,
+        "color": "#444CF7",
+        "bg": "#E5E5F7",
+        "opacity": 0.8,
+        "heroFade": "none",
+        "footerFade": "none"
+      },
+      "docs": [
+        {
+          "title": "README",
+          "path": "README.md",
+          "section": true,
+          "skipSections": []
+        }
+      ]
+    },
+    {
+      "slug": "openactivitysystems",
+      "status": "planned",
+      "title": "OpenActivitySystems",
+      "description": "Planned: the earlier Activity Networks, to be rebuilt on the current OpenMetaDesign."
+    }
+  ]
+}

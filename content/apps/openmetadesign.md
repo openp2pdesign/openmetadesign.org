@@ -1,0 +1,3 @@
+OpenMetaDesign is a platform for the collaborative design and discussion of collaborative design processes: each project describes its process as activities, the flows between them and their contradictions, shown as a timeline and on a map, discussed and versioned. It runs on [OpenMetaPlatform](/platform/) and is the app behind the doctoral research on [the framework](/framework/).
+
+The research behind it, as listed in the app's README: previous work [@bihanic_open_2015]; ontology and platform design [@menichinelli_meta-design_2016; @menichinelli_service_2018]; the research study [@menichinelli_research_2019]; and the dissertation [@menichinelli_open_2020].
