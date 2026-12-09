@@ -33,6 +33,10 @@ footer.site-footer::before { -webkit-mask-image: var(--footer-mask); mask-image:
 .hero .dropdown-item { color: var(--ink); }
 .hero .dropdown-item:hover, .hero .dropdown-item:focus-visible { background: var(--mist); color: var(--link-hover); }
 .hero-body { padding-block: 4.5rem 5.5rem; }
+/* Two heights only: full (home, platform, apps) and compact (every other page). min-height, so a long lead can still grow it. */
+.hero { min-height: 40rem; }
+.hero.compact { min-height: 24rem; }
+@media (min-width: 768px) { .hero { min-height: 42rem; } .hero.compact { min-height: 26rem; } }
 .hero.compact .hero-body { padding-block: 2.5rem 3.5rem; }
 .badge-tag { display: inline-block; font-family: var(--font-code); font-size: .9rem; color: var(--tag-text); background: var(--tag-bg); padding: .25rem .7rem; margin: 0 .5rem .5rem 0; }
 .hero h1 { font-family: var(--font-head); color: var(--hero-text); font-weight: 800; letter-spacing: -.02em; line-height: .95; font-size: clamp(2.8rem, 9vw, 6.5rem); margin: 0 0 1.5rem; }
