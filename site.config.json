@@ -138,8 +138,8 @@
         "color": "#444CF7",
         "bg": "#E5E5F7",
         "opacity": 0.8,
-        "heroFade": "none",
-        "footerFade": "none"
+        "heroFade": "down",
+        "footerFade": "veil"
       },
       "docs": [
         {
