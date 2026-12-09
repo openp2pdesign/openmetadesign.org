@@ -166,7 +166,7 @@ for (const p of live) {
   const body = `<section class="page-section" id="about"><div class="container"><h2 class="section-title">About</h2><div class="row gy-4 gx-lg-5"><div class="col-lg-7 prose">${about.html}${subLinks}</div><div class="col-lg-5">${factsFor(p)}</div></div></div></section>
 ${figures}
 ${docSection(p, main, r, true)}`;
-  const h1 = p.cfg.logoInTitle && p.logoLarge ? `<img src="${p.logoLarge}" alt="${esc(p.displayName)}">` : esc(isPlatform ? p.name : p.displayName);
+  const h1 = p.cfg.logoInTitle && p.logoLarge ? `<img src="${p.logoLarge}" alt="${esc(p.displayName)}">` : esc(p.displayName);
   const icons = isPlatform ? null : p.icons;
   emit(p.pageUrl, finish({ theme, used, url: p.pageUrl, active: isPlatform ? 'platform' : 'apps', title: p.title === p.name ? p.displayName : `${p.mark ?? ''}${p.title}`,
     description: p.description, icons, themeColor: isPlatform ? null : p.themeColor,
@@ -215,5 +215,5 @@ write('404.html', page({ site, theme: 'base', nav: navigation(site, products, ''
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 write('CNAME', 'openmetadesign.org\n');
-write('build-info.json', JSON.stringify({ builtAt: new Date().toISOString(), marks: Object.fromEntries(live.filter((p) => p.cfg.kind !== 'platform').map((p) => [`${p.pageUrl.replace(/^\//, '')}index.html`, p.displayName])), sources: live.map((p) => ({ repo: p.github, branch: p.branch, sha: p.sha })), pages, themeNotes, warnings }, null, 2) + '\n');
+write('build-info.json', JSON.stringify({ builtAt: new Date().toISOString(), marks: Object.fromEntries(live.map((p) => [`${p.pageUrl.replace(/^\//, '')}index.html`, p.displayName])), sources: live.map((p) => ({ repo: p.github, branch: p.branch, sha: p.sha, mark: p.mark ?? null, markSource: p.markSource })), pages, themeNotes, warnings }, null, 2) + '\n');
 console.log(`Built ${pages.length} pages into dist/ (${warnings.length} warning${warnings.length === 1 ? '' : 's'}).`);
