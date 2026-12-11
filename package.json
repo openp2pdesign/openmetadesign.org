@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@fontsource-variable/dosis": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "bootstrap": "5.3",
     "citation-js": "^0.9.0",

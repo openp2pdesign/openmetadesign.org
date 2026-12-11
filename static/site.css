@@ -23,7 +23,7 @@ footer.site-footer::before { -webkit-mask-image: var(--footer-mask); mask-image:
 .hero > .container, footer.site-footer > .container { position: relative; z-index: 1; }
 .hero .navbar { padding-block: 1.25rem; }
 .hero .navbar-brand, .hero .nav-link, .hero .dropdown-toggle { font-family: var(--font-head); color: var(--hero-text); font-size: 1.2rem; }
-.hero .navbar-brand { font-weight: 800; font-size: 1.5rem; }
+.hero .navbar-brand { font-family: var(--font-brand); font-weight: 800; font-size: 1.5rem; }
 .hero .nav-link { font-weight: 700; }
 .hero .nav-link:hover, .hero .nav-link:focus-visible, .hero .nav-link.active { color: var(--hero-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .hero .navbar-toggler { border-color: var(--hero-text); }
@@ -39,7 +39,7 @@ footer.site-footer::before { -webkit-mask-image: var(--footer-mask); mask-image:
 @media (min-width: 768px) { .hero { min-height: 42rem; } .hero.compact { min-height: 26rem; } }
 .hero.compact .hero-body { padding-block: 2.5rem 3.5rem; }
 .badge-tag { display: inline-block; font-family: var(--font-code); font-size: .9rem; color: var(--tag-text); background: var(--tag-bg); padding: .25rem .7rem; margin: 0 .5rem .5rem 0; }
-.hero h1 { font-family: var(--font-head); color: var(--hero-text); font-weight: 800; letter-spacing: -.02em; line-height: .95; font-size: clamp(2.8rem, 9vw, 6.5rem); margin: 0 0 1.5rem; }
+.hero h1 { font-family: var(--font-head); color: var(--hero-text); font-weight: 700; letter-spacing: -.02em; line-height: .95; font-size: clamp(2.8rem, 9vw, 6.5rem); margin: 0 0 1.5rem; }
 .hero.compact h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 1rem; }
 .hero h1 img { display: block; height: clamp(2.2rem, 7vw, 5rem); width: auto; max-width: 100%; }
 .hero .lead { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.4; max-width: 38rem; color: var(--hero-text); }
@@ -132,3 +132,8 @@ footer.site-footer .small { font-family: var(--font-body); font-size: .85rem; }
 .hero .dropdown-item.active, .hero .dropdown-item:active { background: var(--mist); color: var(--ink); font-weight: 700; }
 /* The mark of a product sits in a box of fixed width, so that names start at the same place in lists. 1.4em holds the widest mark in Dosis (÷÷÷ and +++ are 1.37em). */
 .brand-mark { display: inline-block; min-width: 1.4em; }
+
+/* Dosis is for branding only: marks and product names. Headings, nav and buttons are Space Grotesk. */
+.brand-name { font-family: var(--font-brand); font-weight: 700; }
+.hero h1 .brand-name { font-weight: 800; }
+.facts-head .brand-name { font-family: inherit; font-weight: inherit; }

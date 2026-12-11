@@ -29,7 +29,9 @@ vendor('bootstrap/dist/js/bootstrap.bundle.min.js', 'assets/vendor/bootstrap.bun
 vendor('jquery/dist/jquery.min.js', 'assets/vendor/jquery.min.js'); // loaded only by pages with "jquery: true"
 for (const f of ['dosis-latin-wght-normal.woff2', 'dosis-latin-ext-wght-normal.woff2']) vendor(`@fontsource-variable/dosis/files/${f}`, `assets/fonts/${f}`);
 for (const w of [400, 500, 600]) for (const s of ['latin', 'latin-ext']) vendor(`@fontsource/inter/files/inter-${s}-${w}-normal.woff2`, `assets/fonts/inter-${s}-${w}-normal.woff2`);
+for (const f of ['space-grotesk-latin-wght-normal.woff2', 'space-grotesk-latin-ext-wght-normal.woff2']) vendor(`@fontsource-variable/space-grotesk/files/${f}`, `assets/fonts/${f}`);
 vendor('@fontsource-variable/dosis/LICENSE', 'assets/fonts/OFL-Dosis.txt');
+vendor('@fontsource-variable/space-grotesk/LICENSE', 'assets/fonts/OFL-SpaceGrotesk.txt');
 vendor('@fontsource/inter/LICENSE', 'assets/fonts/OFL-Inter.txt');
 cpSync(path.join(root, 'static/site.css'), path.join(out, 'assets/css/site.css'));
 if (existsSync(path.join(root, 'images'))) cpSync(path.join(root, 'images'), path.join(out, 'images'), { recursive: true });
