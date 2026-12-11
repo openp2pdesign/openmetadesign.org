@@ -175,10 +175,10 @@ ${docSection(p, main, r, true)}`;
   // students: overview page and one page per document, all from the platform repo
   if (isPlatform) {
     const sdocs = p.cfg.docs.filter((d) => d.group === 'students');
-    const sMain = sdocs.find((d) => d.url === '/students/');
+    const sMain = sdocs.find((d) => d.url === '/researchers/');
     const sRest = sdocs.filter((d) => d !== sMain);
     const sUsed = new Set();
-    const sSrc = parseFrontMatter(readFileSync(path.join(root, 'content', 'students.md'), 'utf8'));
+    const sSrc = parseFrontMatter(readFileSync(path.join(root, 'content', 'researchers.md'), 'utf8'));
     const sAbout = renderMarkdown(sSrc.body, { cite: { bib, used: sUsed, where: 'students' }, directives: directives(sUsed) });
     const cat = JSON.parse(git.readText(p.repo, p.branch, 'docs/products.json')).products;
     const catRows = cat.map((c) => {
@@ -189,7 +189,7 @@ ${docSection(p, main, r, true)}`;
     const catalogue = `<h3 class="h4">Approved products</h3><p>The list in <a href="https://github.com/${p.github}/blob/${p.sha}/docs/products.json">docs/products.json</a>, kept by the maintainer. Being listed merges no code and hosts nothing.</p><ul class="cat">${catRows}</ul>`;
     const steps = `<p class="mt-3">${sRest.map((d) => `<a class="btn btn-solid rounded-0 me-2 mb-2" href="${d.url}">${esc(d.title)}</a>`).join('')}</p>`;
     const rs = docHtml(p, sMain, { demote: 1 });
-    emit('/students/', finish({ theme: 'base', used: sUsed, url: '/students/', active: 'students', title: sSrc.data.title, description: sSrc.data.description,
+    emit('/researchers/', finish({ theme: 'base', used: sUsed, url: '/researchers/', active: 'students', title: sSrc.data.title, description: sSrc.data.description,
       hero: { compact: true, h1: esc(sSrc.data.title), lead: esc(sSrc.data.description) },
       body: `<section class="page-section" id="about"><div class="container"><div class="row gy-4 gx-lg-5"><div class="col-lg-7 prose">${sAbout.html}${steps}</div><div class="col-lg-5">${catalogue}</div></div></div></section>
 ${docSection(p, sMain, rs, true)}` }));
@@ -207,6 +207,12 @@ ${docSection(p, sMain, rs, true)}` }));
       hero: { compact: true, h1: esc(rr.title || d.title), lead: `From the ${esc(path.basename(p.cfg.repo))} repository.` },
       body: docSection(p, d, rr, false).replace('<h2 class="section-title">Documentation</h2>', '') }));
   }
+}
+
+// ---------- redirects from renamed URLs (GitHub Pages has no server redirects: a page with a meta refresh and a link) ----------
+for (const [from, to] of Object.entries(site.redirects || {})) {
+  write(`${from.replace(/^\//, '')}index.html`, page({ site, theme: 'base', nav: navigation(site, products, ''), buildLine, title: 'This page has moved', description: `This page has moved to ${to}.`, url: to, refresh: to,
+    hero: { compact: true, h1: 'This page has moved', lead: `Its new address is <a href="${to}">${site.url}${to}</a>.` }, body: '', refs: '' }));
 }
 
 // ---------- 404, sitemap, robots, CNAME, build info ----------

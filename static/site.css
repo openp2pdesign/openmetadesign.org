@@ -129,3 +129,4 @@ footer.site-footer .small { font-family: var(--font-body); font-size: .85rem; }
 .cat li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
 .cat-name { display: block; font-family: var(--font-head); font-weight: 600; font-size: 1.25rem; overflow-wrap: anywhere; }
 .cat-meta { display: block; font-size: .875rem; color: var(--muted); }
+.hero .dropdown-item.active, .hero .dropdown-item:active { background: var(--mist); color: var(--ink); font-weight: 700; }

@@ -41,37 +41,37 @@
         {
           "title": "For researchers",
           "path": "docs/students/README.md",
-          "url": "/students/",
+          "url": "/researchers/",
           "group": "students"
         },
         {
           "title": "The protocol",
           "path": "docs/students/PROTOCOL.md",
-          "url": "/students/protocol/",
+          "url": "/researchers/protocol/",
           "group": "students"
         },
         {
           "title": "Product brief",
           "path": "docs/students/BRIEF-TEMPLATE.md",
-          "url": "/students/brief/",
+          "url": "/researchers/brief/",
           "group": "students"
         },
         {
           "title": "Porting guide",
           "path": "docs/students/PORTING-GUIDE.md",
-          "url": "/students/porting/",
+          "url": "/researchers/porting/",
           "group": "students"
         },
         {
           "title": "Checklist",
           "path": "docs/students/CHECKLIST.md",
-          "url": "/students/checklist/",
+          "url": "/researchers/checklist/",
           "group": "students"
         },
         {
           "title": "Run it on your server",
           "path": "docs/students/RUN-ON-YOUR-SERVER.md",
-          "url": "/students/server/",
+          "url": "/researchers/server/",
           "group": "students"
         }
       ],
@@ -156,5 +156,13 @@
       "title": "OpenActivitySystems",
       "description": "Planned: the earlier Activity Networks, to be rebuilt on the current OpenMetaDesign."
     }
-  ]
+  ],
+  "redirects": {
+    "/students/": "/researchers/",
+    "/students/protocol/": "/researchers/protocol/",
+    "/students/brief/": "/researchers/brief/",
+    "/students/porting/": "/researchers/porting/",
+    "/students/checklist/": "/researchers/checklist/",
+    "/students/server/": "/researchers/server/"
+  }
 }

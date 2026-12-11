@@ -27,7 +27,7 @@ OpenMetaDesign is set up for that community's process and ontology, and the comm
 
 A product app, built on [OpenMetaPlatform](/platform/), lets users design their own thing collaboratively, based on the ontology of products and processes from step 1. The intention is that steps 2 and 3 run side by side: while people design something in the app, the OpenMetaDesign side keeps the description and the discussion of how they collaborate.
 
-<p class="todo"><strong>To complete (author):</strong> how the app's model is derived from the ontology, how the app is evaluated with the community, and which research questions each step answers, with citations. The practical route for building a product is on the page <a href="/students/">for researchers</a>.</p>
+<p class="todo"><strong>To complete (author):</strong> how the app's model is derived from the ontology, how the app is evaluated with the community, and which research questions each step answers, with citations. The practical route for building a product is on the page <a href="/researchers/">for researchers</a>.</p>
 
 ### An example: recipes
 

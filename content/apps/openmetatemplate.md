@@ -2,4 +2,4 @@ OpenMetaTemplate is a minimal product for OpenMetaPlatform: projects with one ex
 
 It has no design tokens, so the platform looks like plain Bootstrap 5 there, and the page is drawn with the site's own colours and its own grid.
 
-In the [research workflow](/framework/#the-research-workflow) of the framework, a product app like this is step 3: the app that lets users design their own thing collaboratively, based on the ontology of products and processes co-designed with the community in step 1. The template is where such an app starts, and [the page for researchers](/students/) describes the route.
+In the [research workflow](/framework/#the-research-workflow) of the framework, a product app like this is step 3: the app that lets users design their own thing collaboratively, based on the ontology of products and processes co-designed with the community in step 1. The template is where such an app starts, and [the page for researchers](/researchers/) describes the route.
