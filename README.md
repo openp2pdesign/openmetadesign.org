@@ -2,7 +2,7 @@
 
 The static site for OpenMetaDesign (a scientific framework), OpenMetaPlatform and the apps built on it, hosted on GitHub Pages at https://openmetadesign.org.
 
-It is a small Node generator (`build.mjs`, `lib/`): no framework, no template engine. Bootstrap, jQuery, Inter and Dosis are self-hosted; marked and citation-js run at build time. The built site makes no third-party requests.
+It is a small Node generator (`build.mjs`, `lib/`): no framework, no template engine. Bootstrap, jQuery, IBM Plex Sans, Space Grotesk and Dosis are self-hosted; marked and citation-js run at build time. The built site makes no third-party requests.
 
 ## Build
 

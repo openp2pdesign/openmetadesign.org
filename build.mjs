@@ -28,11 +28,12 @@ vendor('bootstrap/dist/css/bootstrap.min.css', 'assets/vendor/bootstrap.min.css'
 vendor('bootstrap/dist/js/bootstrap.bundle.min.js', 'assets/vendor/bootstrap.bundle.min.js');
 vendor('jquery/dist/jquery.min.js', 'assets/vendor/jquery.min.js'); // loaded only by pages with "jquery: true"
 for (const f of ['dosis-latin-wght-normal.woff2', 'dosis-latin-ext-wght-normal.woff2']) vendor(`@fontsource-variable/dosis/files/${f}`, `assets/fonts/${f}`);
-for (const w of [400, 500, 600]) for (const s of ['latin', 'latin-ext']) vendor(`@fontsource/inter/files/inter-${s}-${w}-normal.woff2`, `assets/fonts/inter-${s}-${w}-normal.woff2`);
+for (const w of [400, 500, 600, 700]) for (const s of ['latin', 'latin-ext']) vendor(`@fontsource/ibm-plex-sans/files/ibm-plex-sans-${s}-${w}-normal.woff2`, `assets/fonts/ibm-plex-sans-${s}-${w}-normal.woff2`);
+for (const s of ['latin', 'latin-ext']) vendor(`@fontsource/ibm-plex-sans/files/ibm-plex-sans-${s}-400-italic.woff2`, `assets/fonts/ibm-plex-sans-${s}-400-italic.woff2`);
 for (const f of ['space-grotesk-latin-wght-normal.woff2', 'space-grotesk-latin-ext-wght-normal.woff2']) vendor(`@fontsource-variable/space-grotesk/files/${f}`, `assets/fonts/${f}`);
 vendor('@fontsource-variable/dosis/LICENSE', 'assets/fonts/OFL-Dosis.txt');
 vendor('@fontsource-variable/space-grotesk/LICENSE', 'assets/fonts/OFL-SpaceGrotesk.txt');
-vendor('@fontsource/inter/LICENSE', 'assets/fonts/OFL-Inter.txt');
+vendor('@fontsource/ibm-plex-sans/LICENSE', 'assets/fonts/OFL-IBMPlexSans.txt');
 cpSync(path.join(root, 'static/site.css'), path.join(out, 'assets/css/site.css'));
 if (existsSync(path.join(root, 'images'))) cpSync(path.join(root, 'images'), path.join(out, 'images'), { recursive: true });
 for (const f of site.bibliography) { mkdirSync(path.join(out, 'references'), { recursive: true }); cpSync(path.join(root, f), path.join(out, 'references', path.basename(f))); }
@@ -131,7 +132,7 @@ const contentPage = (file, url, active, heroExtra = {}) => {
 };
 contentPage('home.md', '/', 'home', {
   compact: false, tags: ['Free / open source'],
-  h1: 'OpenMetaDesign', lead: 'A scientific framework for describing, documenting, sharing and designing collaborative design processes, and the open source platform and apps built on it.',
+  h1: '<span class="brand-name">OpenMetaDesign</span>', lead: 'A scientific framework for describing, documenting, sharing and designing collaborative design processes, and the open source platform and apps built on it.',
   buttons: [{ href: '/framework/', label: 'The framework' }, { href: '#the-platform-and-the-apps', label: 'Platform and apps' }]
 });
 contentPage('framework.md', '/framework/', 'framework');
