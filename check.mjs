@@ -56,7 +56,8 @@ for (const f of files.filter((x) => x.endsWith('.css') && !x.includes('bootstrap
 const marks = JSON.parse(readFileSync(path.join(dist, 'build-info.json'), 'utf8')).marks || {};
 for (const [p, expected] of Object.entries(marks)) {
   const f = path.join(dist, p);
-  if (existsSync(f) && !readFileSync(f, 'utf8').includes(expected)) fail(`${p}: does not contain "${expected}" verbatim`);
+  // the mark sits in its own <span class="brand-mark">: the text of the page (tags removed) must still read mark + name verbatim
+  if (existsSync(f) && !readFileSync(f, 'utf8').replace(/<[^>]+>/g, '').includes(expected)) fail(`${p}: does not contain "${expected}" verbatim`);
 }
 // jQuery is shipped but must not be loaded by pages that did not ask for it
 for (const f of htmlFiles) if (/<script[^>]+jquery/.test(readFileSync(f, 'utf8'))) console.log(`note: ${path.relative(dist, f)} loads jQuery`);

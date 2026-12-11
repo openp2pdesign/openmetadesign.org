@@ -9,7 +9,7 @@ import { loadProduct } from './lib/product.mjs';
 import { buildTheme } from './lib/theme.mjs';
 import { loadBibliography, refsHtml } from './lib/refs.mjs';
 import { parseFrontMatter, renderMarkdown, makeRewriter, slugify } from './lib/md.mjs';
-import { navigation, page, refsSection, esc } from './lib/layout.mjs';
+import { navigation, page, refsSection, esc, brandHtml } from './lib/layout.mjs';
 
 const root = process.cwd();
 const site = JSON.parse(readFileSync(path.join(root, 'site.config.json'), 'utf8'));
@@ -75,7 +75,7 @@ const accentOf = (p) => (p.colors && p.colors.accent) || '#F4623C';
 
 const productCard = (p) => p.planned
   ? `<div class="col-md-6 col-lg-4"><div class="rule-card"><div class="card-logo-slot"></div><h3>${esc(p.displayName)}</h3><p>${esc(p.description)}</p><p class="status">planned</p></div></div>`
-  : `<div class="col-md-6 col-lg-4"><div class="rule-card" style="border-top-color:${accentOf(p)}"><div class="card-logo-slot">${p.logoSmall && p.cfg.kind !== 'platform' ? `<img class="card-logo" src="${p.logoSmall}" alt="">` : ''}</div><h3>${esc(p.displayName)}</h3><p>${esc(p.description)}</p><p class="status">v${esc(p.json.version)} · ${esc(p.json.license)}</p><p><a href="${p.pageUrl}">Read more</a></p></div></div>`;
+  : `<div class="col-md-6 col-lg-4"><div class="rule-card" style="border-top-color:${accentOf(p)}"><div class="card-logo-slot">${p.logoSmall && p.cfg.kind !== 'platform' ? `<img class="card-logo" src="${p.logoSmall}" alt="">` : ''}</div><h3>${brandHtml(p)}</h3><p>${esc(p.description)}</p><p class="status">v${esc(p.json.version)} · ${esc(p.json.license)}</p><p><a href="${p.pageUrl}">Read more</a></p></div></div>`;
 
 const directives = (used) => ({
   products: () => `<div class="row g-4">${products.map(productCard).join('')}</div>`,
@@ -92,8 +92,8 @@ const directives = (used) => ({
   },
   cff: () => live.map((p) => {
     const c = p.cff;
-    if (!c) return `<div class="facts mb-4"><div class="facts-head">${esc(p.displayName)}</div><dl><dt>Citation file</dt><dd>The repository has no CITATION.cff yet.</dd></dl></div>`;
-    return `<div class="facts mb-4"><div class="facts-head">${esc(p.displayName)} · CITATION.cff</div><dl><dt>Title</dt><dd>${esc(c.title)}</dd>${c.author ? `<dt>Author</dt><dd>${esc(c.author)}</dd>` : ''}${c.version ? `<dt>Version</dt><dd>${esc(c.version)}</dd>` : ''}${c.license ? `<dt>Licence</dt><dd>${esc(c.license)}</dd>` : ''}<dt>DOI</dt><dd>${c.doi ? `<a href="https://doi.org/${esc(c.doi)}">${esc(c.doi)}</a>${p.slug === 'openmetadesign' ? ' (concept DOI: always points to the latest release)' : ''}` : 'none yet: Zenodo is turned on just before the first release'}</dd><dt>Repository</dt><dd><a href="${esc(c.repository || 'https://github.com/' + p.github)}">${esc(c.repository || 'github.com/' + p.github)}</a></dd></dl></div>`;
+    if (!c) return `<div class="facts mb-4"><div class="facts-head">${brandHtml(p)}</div><dl><dt>Citation file</dt><dd>The repository has no CITATION.cff yet.</dd></dl></div>`;
+    return `<div class="facts mb-4"><div class="facts-head">${brandHtml(p)} · CITATION.cff</div><dl><dt>Title</dt><dd>${esc(c.title)}</dd>${c.author ? `<dt>Author</dt><dd>${esc(c.author)}</dd>` : ''}${c.version ? `<dt>Version</dt><dd>${esc(c.version)}</dd>` : ''}${c.license ? `<dt>Licence</dt><dd>${esc(c.license)}</dd>` : ''}<dt>DOI</dt><dd>${c.doi ? `<a href="https://doi.org/${esc(c.doi)}">${esc(c.doi)}</a>${p.slug === 'openmetadesign' ? ' (concept DOI: always points to the latest release)' : ''}` : 'none yet: Zenodo is turned on just before the first release'}</dd><dt>Repository</dt><dd><a href="${esc(c.repository || 'https://github.com/' + p.github)}">${esc(c.repository || 'github.com/' + p.github)}</a></dd></dl></div>`;
   }).join('')
 });
 
@@ -166,7 +166,7 @@ for (const p of live) {
   const body = `<section class="page-section" id="about"><div class="container"><h2 class="section-title">About</h2><div class="row gy-4 gx-lg-5"><div class="col-lg-7 prose">${about.html}${subLinks}</div><div class="col-lg-5">${factsFor(p)}</div></div></div></section>
 ${figures}
 ${docSection(p, main, r, true)}`;
-  const h1 = p.cfg.logoInTitle && p.logoLarge ? `<img src="${p.logoLarge}" alt="${esc(p.displayName)}">` : esc(p.displayName);
+  const h1 = p.cfg.logoInTitle && p.logoLarge ? `<img src="${p.logoLarge}" alt="${esc(p.displayName)}">` : brandHtml(p);
   const icons = isPlatform ? null : p.icons;
   emit(p.pageUrl, finish({ theme, used, url: p.pageUrl, active: isPlatform ? 'platform' : 'apps', title: p.title === p.name ? p.displayName : `${p.mark ?? ''}${p.title}`,
     description: p.description, icons, themeColor: isPlatform ? null : p.themeColor,

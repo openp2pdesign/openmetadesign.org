@@ -76,7 +76,7 @@
         }
       ],
       "identityFile": null,
-      "fallbackMark": "■■■"
+      "fallbackMark": "+++"
     },
     {
       "slug": "openmetadesign",
@@ -84,7 +84,7 @@
       "github": "openp2pdesign/OpenMetaDesign",
       "branch": "master",
       "status": "live",
-      "logoInTitle": true,
+      "logoInTitle": false,
       "grid": {
         "pattern": "graph",
         "size": 32,
