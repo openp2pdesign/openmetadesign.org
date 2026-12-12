@@ -15,6 +15,7 @@
   "dependencies": {
     "@fontsource-variable/dosis": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "bootstrap": "5.3",
     "citation-js": "^0.9.0",

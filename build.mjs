@@ -33,7 +33,9 @@ for (const s of ['latin', 'latin-ext']) vendor(`@fontsource/ibm-plex-sans/files/
 for (const f of ['space-grotesk-latin-wght-normal.woff2', 'space-grotesk-latin-ext-wght-normal.woff2']) vendor(`@fontsource-variable/space-grotesk/files/${f}`, `assets/fonts/${f}`);
 vendor('@fontsource-variable/dosis/LICENSE', 'assets/fonts/OFL-Dosis.txt');
 vendor('@fontsource-variable/space-grotesk/LICENSE', 'assets/fonts/OFL-SpaceGrotesk.txt');
+for (const w of [400, 500, 600]) for (const s of ['latin', 'latin-ext']) vendor(`@fontsource/ibm-plex-mono/files/ibm-plex-mono-${s}-${w}-normal.woff2`, `assets/fonts/ibm-plex-mono-${s}-${w}-normal.woff2`);
 vendor('@fontsource/ibm-plex-sans/LICENSE', 'assets/fonts/OFL-IBMPlexSans.txt');
+vendor('@fontsource/ibm-plex-mono/LICENSE', 'assets/fonts/OFL-IBMPlexMono.txt');
 cpSync(path.join(root, 'static/site.css'), path.join(out, 'assets/css/site.css'));
 if (existsSync(path.join(root, 'images'))) cpSync(path.join(root, 'images'), path.join(out, 'images'), { recursive: true });
 for (const f of site.bibliography) { mkdirSync(path.join(out, 'references'), { recursive: true }); cpSync(path.join(root, f), path.join(out, 'references', path.basename(f))); }
