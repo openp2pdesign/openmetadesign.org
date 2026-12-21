@@ -15,6 +15,7 @@
   "products": [
     {
       "slug": "platform",
+      "release": { "tag": "v0.4.0", "doi": "10.5281/zenodo.25486810" },
       "kind": "platform",
       "repo": "../OpenMetaPlatform",
       "github": "openp2pdesign/OpenMetaPlatform",
@@ -79,6 +80,7 @@
     },
     {
       "slug": "openmetadesign",
+      "release": { "tag": "v1.7.0", "doi": "10.5281/zenodo.25486853" },
       "repo": "../OpenMetaDesign",
       "github": "openp2pdesign/OpenMetaDesign",
       "branch": "master",
@@ -126,6 +128,7 @@
     },
     {
       "slug": "openmetatemplate",
+      "release": { "tag": "v0.4.0", "doi": "10.5281/zenodo.25486870" },
       "repo": "../OpenMetaTemplate",
       "github": "openp2pdesign/OpenMetaTemplate",
       "branch": "main",

@@ -50,6 +50,7 @@ for (const cfg of site.products) {
   products.push(p);
 }
 const live = products.filter((p) => !p.planned);
+for (const p of live) if (p.cfg.release && p.cfg.release.tag !== `v${p.json.version}`) warn(`${p.slug}: site.config.json release ${p.cfg.release.tag} is not v${p.json.version} (the repo's current version): update the release tag and DOI`);
 const omd = live.find((p) => p.slug === 'openmetadesign');
 site.baseIcons = (omd && omd.icons.filter((i) => /favicon-(16|32)|apple-icon-180/.test(i.href))) || [];
 const themeNotes = {};
@@ -75,6 +76,11 @@ const docHtml = (p, d, extra = {}) => renderMarkdown(git.readText(p.repo, p.bran
 // ---------- helpers for pages ----------
 const buildLine = `Built ${new Date().toISOString().slice(0, 10)} from ` + live.map((p) => `<a href="https://github.com/${p.github}/commit/${p.sha}">${path.basename(p.cfg.repo)}@${p.sha.slice(0, 7)}</a>`).join(', ') + '. Source: <a href="https://github.com/openp2pdesign/openmetadesign.org">openp2pdesign/openmetadesign.org</a>.';
 const pages = [];
+const releaseRows = (p) => {
+  const r = p.cfg.release;
+  if (!r) return '';
+  return `<dt>Release</dt><dd><a href="https://github.com/${p.github}/releases/tag/${esc(r.tag)}">${esc(r.tag)}</a>${p.cff && p.cff.released ? ` (${esc(p.cff.released)})` : ''}</dd><dt>Release DOI</dt><dd><a href="https://doi.org/${esc(r.doi)}">${esc(r.doi)}</a> (this version only)</dd>`;
+};
 const emit = (url, html) => { write(url === '/' ? 'index.html' : `${url.replace(/^\//, '')}index.html`, html); pages.push(url); };
 const accentOf = (p) => (p.colors && p.colors.accent) || '#F4623C';
 
@@ -98,7 +104,7 @@ const directives = (used) => ({
   cff: () => live.map((p) => {
     const c = p.cff;
     if (!c) return `<div class="facts mb-4"><div class="facts-head">${brandHtml(p)}</div><dl><dt>Citation file</dt><dd>The repository has no CITATION.cff yet.</dd></dl></div>`;
-    return `<div class="facts mb-4"><div class="facts-head">${brandHtml(p)} · CITATION.cff</div><dl><dt>Title</dt><dd>${esc(c.title)}</dd>${c.author ? `<dt>Author</dt><dd>${esc(c.author)}</dd>` : ''}${c.version ? `<dt>Version</dt><dd>${esc(c.version)}</dd>` : ''}${c.license ? `<dt>Licence</dt><dd>${esc(c.license)}</dd>` : ''}<dt>DOI</dt><dd>${c.doi ? `<a href="https://doi.org/${esc(c.doi)}">${esc(c.doi)}</a>${p.slug === 'openmetadesign' ? ' (concept DOI: always points to the latest release)' : ''}` : 'none yet: Zenodo is turned on just before the first release'}</dd><dt>Repository</dt><dd><a href="${esc(c.repository || 'https://github.com/' + p.github)}">${esc(c.repository || 'github.com/' + p.github)}</a></dd></dl></div>`;
+    return `<div class="facts mb-4"><div class="facts-head">${brandHtml(p)} · CITATION.cff</div><dl><dt>Title</dt><dd>${esc(c.title)}</dd>${c.author ? `<dt>Author</dt><dd>${esc(c.author)}</dd>` : ''}${c.version ? `<dt>Version</dt><dd>${esc(c.version)}</dd>` : ''}${c.license ? `<dt>Licence</dt><dd>${esc(c.license)}</dd>` : ''}<dt>DOI</dt><dd>${c.doi ? `<a href="https://doi.org/${esc(c.doi)}">${esc(c.doi)}</a> (concept DOI: always points to the latest release)` : 'none yet: Zenodo is turned on just before the first release'}</dd>${releaseRows(p)}<dt>Repository</dt><dd><a href="${esc(c.repository || 'https://github.com/' + p.github)}">${esc(c.repository || 'github.com/' + p.github)}</a></dd></dl></div>`;
   }).join('')
 });
 
@@ -148,7 +154,8 @@ const factsFor = (p) => {
     + row('Version', esc(p.json.version)) + row('Licence', esc(p.json.license)) + row('Platform API', esc(p.json.platform))
     + row('Repository', `<a href="https://github.com/${p.github}">github.com/${p.github}</a>`)
     + row('Built from', `<a href="https://github.com/${p.github}/commit/${p.sha}">${p.branch}@${p.sha.slice(0, 7)}</a>`)
-    + row('Cite', p.cff && p.cff.doi ? `<a href="https://doi.org/${esc(p.cff.doi)}">doi:${esc(p.cff.doi)}</a> · <a href="/cite/">details</a>` : '<a href="/cite/">details</a>')
+    + (p.cfg.release ? row('Release', `<a href="https://github.com/${p.github}/releases/tag/${esc(p.cfg.release.tag)}">${esc(p.cfg.release.tag)}</a> · <a href="https://doi.org/${esc(p.cfg.release.doi)}">doi:${esc(p.cfg.release.doi)}</a>`) : '')
+    + row(p.cfg.release ? 'Cite (all versions)' : 'Cite', p.cff && p.cff.doi ? `<a href="https://doi.org/${esc(p.cff.doi)}">doi:${esc(p.cff.doi)}</a> · <a href="/cite/">details</a>` : '<a href="/cite/">details</a>')
     + '</dl></div>';
 };
 const docSection = (p, d, r, tinted) => `<section class="page-section${tinted ? ' tinted' : ''}" id="documentation"><div class="container">
