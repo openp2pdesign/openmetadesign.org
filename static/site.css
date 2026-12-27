@@ -137,3 +137,9 @@ footer.site-footer .small { font-family: var(--font-body); font-size: .85rem; }
 .brand-name { font-family: var(--font-brand); font-weight: 700; }
 .hero h1 .brand-name { font-weight: 800; }
 .facts-head .brand-name { font-family: inherit; font-weight: inherit; }
+
+/* Framework page: the tall diagram beside the text on wide screens, stacked on phones */
+.layers { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; align-items: start; margin: 1.5rem 0; }
+.layers figure.fig { margin: 0; }
+.layers figure.fig > a { display: block; }
+@media (min-width: 992px) { .layers { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } .layers figure.fig { position: sticky; top: 1rem; } }
