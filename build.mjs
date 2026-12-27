@@ -144,6 +144,7 @@ contentPage('home.md', '/', 'home', {
   buttons: [{ href: '/framework/', label: 'The framework' }, { href: '#the-platform-and-the-apps', label: 'Platform and apps' }]
 });
 contentPage('framework.md', '/framework/', 'framework');
+contentPage('organization.md', '/framework/organization/', 'framework');
 contentPage('doctorate.md', '/doctorate/', 'doctorate');
 contentPage('cite.md', '/cite/', 'cite');
 

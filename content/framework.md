@@ -62,6 +62,8 @@ Step 1 gives an ontology of recipes (ingredients, steps and so on) and an ontolo
 - Today the platform holds one product at a time. Having OpenMetaDesign always beside a Design product is planned.
 - The app for co-designing ontologies is an early test, still to be researched.
 
+Organization is the part of the framework that is next after networks. The page [Organization in the framework](/framework/organization/) says what the framework says about it today and lists the questions that are still open.
+
 ## Worksheets
 
 Two worksheets from the author's materials, for designing a process and its activities.
